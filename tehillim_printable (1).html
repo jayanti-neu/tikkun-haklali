@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tehillim — 29 Psalms</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, serif;
+    background: #faf8f2;
+    color: #1a1a1a;
+    padding: 24px 16px;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  h1 { text-align: center; font-size: 24px; color: #2e1a0e; border-bottom: 3px double #9b7c5a; padding-bottom: 10px; margin-bottom: 6px; }
+  .subtitle { text-align: center; font-size: 12px; color: #7a6250; margin-bottom: 20px; font-style: italic; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 24px; }
+  .version-label { font-size: 13px; color: #4a3728; align-self: center; font-weight: bold; }
+  select { padding: 6px 10px; border: 1px solid #c8b89a; border-radius: 4px; background: #fff; font-size: 13px; color: #2e1a0e; }
+  .load-btn { background: #4a3728; color: white; border: none; padding: 8px 20px; border-radius: 5px; font-size: 13px; cursor: pointer; }
+  .load-btn:hover { background: #6b5040; }
+  .load-btn:disabled { background: #aaa; cursor: default; }
+  .progress { text-align: center; font-size: 13px; color: #7a6250; margin: 12px 0; min-height: 20px; }
+  .toc { background: #ede8df; border: 1px solid #c8b89a; border-radius: 6px; padding: 12px 16px; margin-bottom: 24px; }
+  .toc h3 { font-size: 12px; color: #4a3728; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .05em; }
+  .toc-grid { display: flex; flex-wrap: wrap; gap: 3px 10px; font-size: 12px; }
+  .toc-grid a { color: #6b4c30; text-decoration: none; }
+  .toc-grid a:hover { text-decoration: underline; }
+  .psalm-block { background: white; border: 1px solid #d6c8b2; border-radius: 8px; margin-bottom: 24px; overflow: hidden; }
+  .psalm-header { background: #4a3728; color: white; padding: 10px 16px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+  .psalm-header h2 { font-size: 15px; }
+  .psalm-header .heb-title { font-size: 12px; font-style: italic; color: #e8d8c0; }
+  .psalm-super { background: #f5ede0; border-bottom: 1px solid #d6c8b2; padding: 6px 16px; font-size: 12px; color: #5a3e28; font-style: italic; }
+  .verse-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .verse-table tr:nth-child(even) { background: #fdf8f3; }
+  .verse-table td { padding: 6px 12px; vertical-align: top; border-bottom: 1px solid #ede4d4; }
+  .v-num { color: #9b5a20; font-weight: bold; width: 26px; text-align: right; padding-right: 8px; white-space: nowrap; }
+  .v-heb { direction: rtl; font-size: 15px; width: 35%; font-family: 'Times New Roman', serif; color: #1a0a00; line-height: 1.9; }
+  .v-translit { color: #2a1f5e; font-style: italic; width: 30%; font-size: 12px; }
+  .v-english { color: #1a1a1a; width: 35%; }
+  .col-headers td { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: #8a7060; background: #f0e8dc !important; padding: 3px 12px; border-bottom: 2px solid #c8b89a; font-weight: bold; }
+  .selah { color: #9b5a20; font-style: italic; font-size: 11px; }
+  .loading-row td { color: #999; font-style: italic; font-size: 12px; text-align: center; padding: 12px; }
+  .error-row td { color: #c0392b; font-size: 12px; text-align: center; padding: 8px; }
+  footer { text-align: center; font-size: 11px; color: #999; margin-top: 28px; padding-top: 10px; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+
+<h1>תְּהִלִּים — Tehillim</h1>
+<div class="subtitle">29 Selected Psalms · Hebrew · Transliteration · English from Sefaria</div>
+
+<div class="controls">
+  <span class="version-label">Translation:</span>
+  <select id="versionSelect">
+    <option value="The Contemporary Torah, Jewish Publication Society, 2006">JPS 2006 (Contemporary Torah)</option>
+    <option value="The Holy Scriptures: A New Translation (JPS 1917)">JPS 1917 (Classic)</option>
+    <option value="Tanakh: The Holy Scriptures, published by JPS">JPS Tanakh</option>
+    <option value="The Bible in Its World">The Bible in Its World</option>
+  </select>
+  <button class="load-btn" id="loadBtn" onclick="loadAll()">Load Psalms from Sefaria</button>
+</div>
+<div class="progress" id="progress">Select a translation and click Load.</div>
+
+<div class="toc">
+  <h3>Psalms in this document</h3>
+  <div class="toc-grid">
+    <a href="#ps3">3</a><a href="#ps5">5</a><a href="#ps13">13</a><a href="#ps16">16</a>
+    <a href="#ps20">20</a><a href="#ps22">22</a><a href="#ps23">23</a><a href="#ps27">27</a>
+    <a href="#ps32">32</a><a href="#ps41">41</a><a href="#ps42">42</a><a href="#ps51">51</a>
+    <a href="#ps56">56</a><a href="#ps59">59</a><a href="#ps70">70</a><a href="#ps77">77</a>
+    <a href="#ps86">86</a><a href="#ps88">88</a><a href="#ps90">90</a><a href="#ps102">102</a>
+    <a href="#ps104">104</a><a href="#ps105">105</a><a href="#ps121">121</a><a href="#ps128">128</a>
+    <a href="#ps137">137</a><a href="#ps142">142</a><a href="#ps143">143</a><a href="#ps145">145</a>
+    <a href="#ps150">150</a>
+  </div>
+</div>
+
+<div id="psalmsContainer"></div>
+
+<footer id="footer" style="display:none">
+  Hebrew text: Sefaria (Westminster Leningrad Codex) · Translation: Sefaria API · Transliteration: Masoretic academic style
+</footer>
+
+<script>
+const PSALMS = [3,5,13,16,20,22,23,27,32,41,42,51,56,59,70,77,86,88,90,102,104,105,121,128,137,142,143,145,150];
+
+const PSALM_META = {
+  3:  { heb: "מִזְמוֹר לְדָוִד", title: "Mizmor le-David", theme: "When he fled from Absalom. Theme: Trust in God's protection amid enemies." },
+  5:  { heb: "לַמְנַצֵּחַ אֶל-הַנְּחִילוֹת", title: "La-menatzeach el ha-nechilot", theme: "For the Chief Musician. Theme: Morning prayer; God hates wickedness; the righteous find refuge." },
+  13: { heb: "לַמְנַצֵּחַ מִזְמוֹר לְדָוִד", title: "La-menatzeach mizmor le-David", theme: "Theme: Cry from abandonment to trust and rejoicing." },
+  16: { heb: "מִכְתָּם לְדָוִד", title: "Michtam le-David", theme: "Theme: Contentment and joy in God's presence; the path of life." },
+  20: { heb: "לַמְנַצֵּחַ מִזְמוֹר לְדָוִד", title: "La-menatzeach mizmor le-David", theme: "Theme: Prayer for the king before battle; trust in God's salvation." },
+  22: { heb: "לַמְנַצֵּחַ עַל-אַיֶּלֶת הַשַּׁחַר", title: "La-menatzeach al ayelet ha-shachar", theme: "Theme: Deep anguish and abandonment; faith sustained; communal praise." },
+  23: { heb: "מִזְמוֹר לְדָוִד", title: "Mizmor le-David", theme: "Theme: The LORD as shepherd; perfect trust and contentment." },
+  27: { heb: "לְדָוִד", title: "Le-David", theme: "Theme: God as light and salvation; seeking God's face; courage and waiting." },
+  32: { heb: "לְדָוִד מַשְׂכִּיל", title: "Le-David maskil", theme: "Theme: The blessedness of forgiveness; confession and pardon; divine guidance." },
+  41: { heb: "לַמְנַצֵּחַ מִזְמוֹר לְדָוִד", title: "La-menatzeach mizmor le-David", theme: "Theme: Blessing on one who considers the poor; betrayal by a friend." },
+  42: { heb: "לַמְנַצֵּחַ מַשְׂכִּיל לִבְנֵי-קֹרַח", title: "La-menatzeach maskil livnei Korach", theme: "Theme: Thirsting for God in exile; hope amid depression." },
+  51: { heb: "לַמְנַצֵּחַ מִזְמוֹר לְדָוִד", title: "La-menatzeach mizmor le-David", theme: "When Nathan came after Bathsheba. Theme: Penitence, cleansing, restoration." },
+  56: { heb: "לַמְנַצֵּחַ עַל-יוֹנַת אֵלֶם רְחֹקִים", title: "La-menatzeach al yonat elem rechokim", theme: "When Philistines seized him in Gath. Theme: Trust in God amid persecution; God counts every tear." },
+  59: { heb: "לַמְנַצֵּחַ אַל-תַּשְׁחֵת", title: "La-menatzeach al tashchet", theme: "When Saul sent men to watch his house. Theme: Rescue from enemies; God as fortress." },
+  70: { heb: "לַמְנַצֵּחַ לְדָוִד לְהַזְכִּיר", title: "La-menatzeach le-David le-hazkir", theme: "Theme: Urgent cry for God's speedy help." },
+  77: { heb: "לַמְנַצֵּחַ עַל-יְדוּתוּן", title: "La-menatzeach al Yedutun — of Asaph", theme: "Theme: Cry in the night; remembering God's mighty deeds; solace in history." },
+  86: { heb: "תְּפִלָּה לְדָוִד", title: "Tefillah le-David", theme: "Theme: Humble supplication; God's incomparability; request for a sign of favor." },
+  88: { heb: "שִׁיר מִזְמוֹר לִבְנֵי קֹרַח", title: "Shir mizmor livnei Korach — of Heman the Ezrahite", theme: "Theme: The darkest psalm — unrelenting suffering with no resolution." },
+  90: { heb: "תְּפִלָּה לְמֹשֶׁה אִישׁ-הָאֱלֹהִים", title: "Tefillah le-Mosheh ish ha-Elohim", theme: "A Prayer of Moses. Theme: God's eternity vs. human mortality; prayer for wisdom." },
+  102: { heb: "תְּפִלָּה לְעָנִי כִי-יַעֲטֹף", title: "Tefillah le-ani ki ya'atof", theme: "Theme: Individual anguish; lament for Zion; God's eternal reign; promised restoration." },
+  104: { heb: "בָּרֲכִי נַפְשִׁי אֶת-יְהוָה", title: "Barachi nafshi et-Adonai", theme: "Theme: Majestic hymn of creation; God's sustaining care for all living things." },
+  105: { heb: "הוֹדוּ לַיהוָה קִרְאוּ בִשְׁמוֹ", title: "Hodu la-Adonai kir'u vishmo", theme: "Theme: Historical hymn — covenant with Abraham; Joseph; Moses; the Exodus." },
+  121: { heb: "שִׁיר לַמַּעֲלוֹת", title: "Shir la-ma'alot", theme: "A Song of Ascents. Theme: God as the unfailing Guardian; watchfulness day and night." },
+  128: { heb: "שִׁיר הַמַּעֲלוֹת", title: "Shir ha-ma'alot", theme: "A Song of Ascents. Theme: Blessedness of fearing God; a fruitful home; peace upon Israel." },
+  137: { heb: "עַל נַהֲרוֹת בָּבֶל", title: "Al naharot Bavel", theme: "Theme: Lament of exiles in Babylon; undying love for Jerusalem; a cry for justice." },
+  142: { heb: "מַשְׂכִּיל לְדָוִד", title: "Maskil le-David", theme: "When he was in the cave. Theme: Isolation; no earthly refuge; God alone is shelter." },
+  143: { heb: "מִזְמוֹר לְדָוִד", title: "Mizmor le-David", theme: "Theme: Supplication in extremity; no man justified before God; longing for divine guidance." },
+  145: { heb: "תְּהִלָּה לְדָוִד", title: "Tehillah le-David (Ashrei) — Acrostic", theme: "Theme: Acrostic hymn of praise; God's greatness, compassion, and care for all creation." },
+  150: { heb: "הַלְלוּ-יָהּ", title: "Halleluyah", theme: "Theme: The great doxology — praise God everywhere, with everything, for everything." },
+};
+
+// Transliterations stored locally (verse-by-verse for all 29 psalms)
+const TRANSLIT = {
+  3: ["Mizmor le-David, be-vorcho mi-penei Avshalom beno.","Adonai, mah-rabbu tzarai; rabbim kamim alai.","Rabbim omrim le-nafshi: ein yeshu'atah lo vElohim, selah.","Ve-attah Adonai magen ba'adi; kevodi u-merim roshi.","Koli el-Adonai ekra; vaya'aneni me-har kodsho, selah.","Ani shachavti va'ishah; hekitzoti, ki Adonai yismecheni.","Lo ira me-rivevot am, asher saviv shatu alai.","Kumah Adonai, hoshi'eni Elohai; ki hikita et-kol-oyevai lechi, shinei resha'im shibarta.","La-Adonai ha-yeshu'ah; al-amecha virchatecha, selah."],
+  5: ["La-menatzeach el ha-nechilot, mizmor le-David.","Ha'azinah Adonai binah hagigi.","Hakshivah le-kol shav'i, malki vElohai; ki elecha etpalel.","Adonai, boker tishma koli; boker e'eroch lecha ve'atzapeh.","Ki lo El chafetz resha attah; lo yegarcha ra.","Lo yityatzvu hovlim le-negdecha; saneta kol-po'alei aven.","Tabed dovered kazav; ish damim u-mirma ye'av Adonai.","Va'ani be-rov chasdecha avo veitecha; eshtachaveh el heichal kodshecha be-yiratecha.","Adonai, necheni ve-tzidkatecha le-ma'an shorerai; yashher le-fanai darkecha.","Ki ein be-fihu neconah; kirbam havvot; kever patuch geronam; leshonam yachaliku.","Ha'ashimem Elohim; yiplu mi-mo'atzoteihem, be-rov fish'eihem hadechem, ki-maru vach.","Ve-yismechu chol chossei vach, le-olam yeranenu; ve-taser alehem, ve-ya'alzu vecha ohavei shemecha.","Ki attah tevarech tzaddik, Adonai; ka-tzinah ratzon ta'aterenu."],
+  13: ["La-menatzeach mizmor le-David.","Ad-anah Adonai tishkacheni netzach; ad-anah tastir et-panecha mimeni.","Ad-anah ashit etzot be-nafshi, yagon bi-levavi yomam; ad-anah yarum oyevi alai.","Habitah aneni Adonai Elohai; ha'irah einai pen ishan ha-mavet.","Pen yomar oyevi yekaltihu; tzarai yagilu ki emot.","Va'ani be-chasdecha vatachti; yagel libi bi-shu'atecha; ashirah la-Adonai ki gamal alai."],
+  16: ["Michtam le-David; shomreni El ki-chasiti vach.","Amart la-Adonai Adoni attah; tovati bal-alecha.","Li-kedoshim asher ba'aretz hemmah, ve-adirei kol-chefzi vam.","Yirbu atzevotam acher maharu; bal-asich nis'keihem mi-dam, ve-val-essa et-shemotam al-sefatai.","Adonai menat chelki ve-chosi; attah tomich gorali.","Chavalim nefelu li ba-ne'imim; af nachalt shafrah alai.","Avareich et-Adonai asher ye'atzani; af leilot yisseruni chilyotai.","Shiviti Adonai le-negdi tamid; ki mi-mini bal-emot.","Lachen samach libi va-yagel kevodi; af besari yishkon la-vetach.","Ki lo-ta'azov nafshi li-she'ol; lo titen chasidcha lirot shachat.","Todiyeni orach chayyim; sova semachot et-panecha; ne'imot bi-minecha netzach."],
+  20: ["La-menatzeach mizmor le-David.","Ya'ancha Adonai be-yom tzarah; yesagevcha shem Elohei Ya'akov.","Yishlach ezrecha mi-kodesh; u-mi-tziyyon yis'adecha.","Yizkor kol-minchotecha; ve-olatecha yedashene, selah.","Yiten lecha chil-vavecha; ve-chol-atzatecha yemale.","Nerannenah bi-shu'atecha; u-ve-shem Eloheinu nidgol; yemalei Adonai kol-mish'alotecha.","Attah yada'ti ki hoshi'a Adonai meshicho; ya'anehu mi-shemei kodsho bi-gevurot yesha yemino.","Eleh va-rechev ve-eleh va-susim; va'anachnu be-shem Adonai Eloheinu nazkir.","Hemah kar'u ve-nafalu; va'anachnu kamnu va-nit'odad.","Adonai hoshi'ah; ha-melech ya'anenu ve-yom-kar'enu."],
+  22: ["La-menatzeach al ayelet ha-shachar, mizmor le-David.","Eli Eli, lama azavtani; rachok mi-shu'ati, divrei sha'agati.","Elohai ekra yomam ve-lo ta'aneh; ve-lailah ve-lo dumiyah li.","Ve-attah kadosh yoshev tehillot Yisra'el.","Becha batchu avoteinu; batchu va-tefalteim.","Eilecha za'aku ve-nimlatchu; vecha vatchu ve-lo voshu.","Ve-anochi tola'at ve-lo ish; cherpat adam u-vuzui am.","Kol-ro'ai yil'agu li; yaftiru ve-safa yani'u rosh.","Gol el-Adonai yefalteihu; yatzilehu ki chafetz bo.","Ki attah gochi mi-baten; mavtihi al-shedei imi.","Alecha hoshalchti me-rechem; mi-beten imi, Eli attah.","Al-tirchak mimeni, ki tzarah kerovah; ki ein ozer.","Sevavuni parim rabbim; abirei Bashan kittaruni.","Patzу alai pihem; aryeh toreif ve-sho'eg.","Ka-mayim nishpachti; ve-hitparedu kol-atzmotai; hayah libi ka-donag, nameis be-toch me'ai.","Yavesh ka-cheres kochi; u-leshoni madvak malkoach; ve-la'afar mavet tishpeteni.","Ki sevavuni kelavim; adat mere'im hikifuni; ka'ari yadai ve-raglai.","Asapper kol-atzmotai; hemah yabittu yir'u vi.","Yechaleku vegadai lahem; ve-al levushi yapilu goral.","Ve-attah Adonai al-tirchak; eyaluti le-ezrati chush.","Hatzilah me-cherev nafshi; mi-yad kelev yechidati.","Hoshi'eni mi-pi aryeh; u-me-karnei remim anitani.","Asapperah shemcha le-achai; be-toch kahal ahalelechah.","Yir'ei Adonai halelluhu; kol-zera Ya'akov kabbeduhu; ve-goru mimenu kol-zera Yisra'el.","Ki lo-vaza ve-lo shikatz anut ani; u-ve-shavocho eilav shama.","Me'itcha tehillati be-kahal rav; nedarai ashalem neged yere'av.","Yochelu anavim ve-yisbe'u; yehalellu Adonai dorshav; yechi levavchem la'ad.","Yizkervu ve-yashuvu el-Adonai kol-afsei aretz; ve-yishtachavu le-fanecha kol-mishpechot goyim.","Ki la-Adonai ha-melucha; u-moshel ba-goyim.","Achu ve-hishtachavu kol-dishnei eretz; le-fanav yichr'u kol-yoredei afar.","Zera ya'avdennu; yesuppar la-Adonai la-dor.","Yavo'u ve-yagidu tzidkato; le-am nolad ki asah."],
+  23: ["Mizmor le-David; Adonai ro'i, lo echsar.","Bin'ot deshe yarbitzeini; al mei menuchot yenahaleni.","Nafshi yeshoveiv; yancheini be-ma'agelei tzedek le-ma'an shemo.","Gam ki elech be-gei tzalmavet, lo ira ra; ki attah imadi. Shivtecha u-mish'antecha hemah yenachamuni.","Ta'aroch le-fanai shulchan neged tzorerai; dishanta va-shemen roshi; kosi revayah.","Ach tov va-chesed yirdefuni kol-yemei chayyai; ve-shavti be-veit Adonai le-orech yamim."],
+  27: ["Le-David; Adonai ori ve-yish'i, mi ira; Adonai ma'oz chayyai, mi efchad.","Bikrov alai mere'im le-echol et besari, tzarai ve-oyevai, hemah kashlu ve-nafalu.","Im tachane alai machaneh, lo yira libi; im takum alai milchamah, be-zot ani boteach.","Achat sha'alti me-et Adonai otah avakesh; shivti be-veit Adonai kol-yemei chayyai, la-chazot be-no'am Adonai u-levaker be-heichalo.","Ki yitzpeneini be-sukkoh be-yom ra'ah; yastereni be-seter aholo; be-tzur yeromemeini.","Ve-attah yarum roshi al-oyevai sevivotai; ve-ezbechah ve-oholo zivchei teruah; ashirah va-azamerah la-Adonai.","Shema Adonai koli ekra; ve-choneini va'aneni.","Lecha amar libi, bakeshu fanai; et-panecha Adonai avakesh.","Al-tastir panecha mimeni; al tat be-af avdecha; ezrati hayita; al-tittesheni ve-al-ta'azveni, Elohei yish'i.","Ki avi ve-imi azavuni; va-Adonai ya'asfeni.","Horeini Adonai darkecha; u-necheni be-orach mishor, le-ma'an shorerai.","Al-titneini be-nefesh tzarai; ki kamu vi edei sheker u-veach chamas.","Lulei he'emanti lirot be-tuv Adonai be-eretz chayyim.","Kavveh el-Adonai; chazak ve-ya'ametz libbecha, ve-kavveh el-Adonai."],
+  32: ["Le-David maskil; ashrei nesi pesha, kesui chata'ah.","Ashrei adam lo yachshov Adonai lo avon; ve-ein be-rucho remiyyah.","Ki hecharashti, balu atzamai be-sha'agati kol-hayom.","Ki yomam va-lailah tichbad alai yadecha; nehpach leshadi be-charbonei kayitz, selah.","Chata'ati odi'acha; va'avoni lo kisiti; amarti odeh alei pesha'ai la-Adonai; ve-attah nasata avon chata'ati, selah.","Al zot yitpallel kol-chasid elecha le-et metzo; rak le-shetzef mayim rabbim, eilav lo yagiu.","Attah seter li, mi-tzar titzreini; rannei faleit tesovenni, selah.","Askileha ve-orecha be-derech zu telech; iy'atza alecha einai.","Al tihyu ke-sus ke-fered ein havin; be-veved u-mosen edyo livlom, bal karov elecha.","Rabbim mach'ovim la-rasha; ve-ha-boteach ba-Adonai chesed yesovevenu.","Simchu va-Adonai ve-gilu tzaddikim; ve-harninu kol-yishrei lev."],
+  41: ["La-menatzeach mizmor le-David.","Ashrei maskil el-dal; be-yom ra'ah yemalteihu Adonai.","Adonai yishmerehhu vi-chayyeihu; ve-ushar ba-aretz; ve-al titeinhhu be-nefesh oyevav.","Adonai yis'adenu al-eres devai; kol-mishkavo hafachta ve-cholyo.","Ani amarti Adonai choneini; refa nafshi ki chatati lach.","Oyevai yomeru ra li; matai yamut ve-avad shemo.","Ve-im ba lir'ot, shav yedabber; libboh yikbatz-aven lo; yetzei la-chutz yedabber.","Yachad alai yitlachashu kol-sone'ai; alai yachshvu ra'ah li.","Davar beliyya'al yatzuk bo; va'asher shachav lo yosif lakum.","Gam ish shelomi asher batachti vo, ochel lachmi, higdil alai akev.","Ve-attah Adonai choneini va-hakimeini; va'ashalemah lahem.","Be-zot yada'ti ki chafatzta bi; ki lo yarich oyevi alai.","Va'ani be-tummi tamachta bi; va-tatziveini le-fanecha le-olam.","Baruch Adonai Elohei Yisra'el me-ha-olam ve-ad ha-olam; amen ve-amen."],
+  42: ["La-menatzeach maskil livnei Korach.","Ka-ayal ta'arog al-afikei mayim; ken nafshi ta'arog elecha Elohim.","Tzam'ah nafshi le-Elohim, le-El chai; matai avo ve-era'eh penei Elohim.","Hayetah li dim'ati lechem yomam va-lailah; be-amor elai kol-hayom, ayeh Elohecha.","Elleh ezkerah ve-eshpechah alai nafshi; ki e'evor ba-sach, eddaddem ad-beit Elohim, be-kol rinnah ve-todah, hamon chogeg.","Mah tishtochachi nafshi va-tehemi alai; hochili le-Elohim ki od odenu, yeshu'ot panav.","Elohai alai nafshi tishtochach; al ken ezkorcha me-eretz Yarden ve-Chermonim, me-har Mitzar.","Tehom el-tehom kore le-kol tzinorecha; kol-mishbarecha ve-gallecha alai avaru.","Yomam yetzavveh Adonai chasdo; u-va-lailah shiro immi, tefillah le-El chayyai.","Omrah le-El sal'i, lamah shekachtani; lamah koder elech be-lachatz oyev.","Be-retzach be-atzmotai cherpuni tzorerai; be-omram elai kol-hayom, ayeh Elohecha.","Mah tishtochachi nafshi u-mah tehemi alai; hochili le-Elohim ki od odenu, yeshu'ot panai vElohai."],
+  51: ["La-menatzeach mizmor le-David. Be-vo eilav Natan ha-navi, ka'asher ba el Bat-Sheva.","Choneini Elohim ke-chasdecha; ke-rov rachamecha, mecho fesha'ai.","Harbeh kabbesseni me-avoni; u-me-chata'ati tahareni.","Ki-fesha'ai ani eda; ve-chata'ati negdi tamid.","Lecha levadecha chatati, ve-ha-ra be-einecha asiti; lema'an titzdak be-davrechah, tizkeh be-shoftecha.","Hen be-avon cholalti; u-ve-chet yechematni immi.","Hen emet chafatzta ba-tuchot; u-ve-satsum chochmah todi'eni.","Techata'eni ve-issop ve-et'har; techabbeiseni u-mi-sheleg albeen.","Tashmi'eni sason ve-simchah; tagelnah atzamot dikkita.","Haster panecha me-chata'ai; ve-chol-avonot mecheh.","Lev tahor bera li Elohim; ve-ruach nachon chaddesh be-kirbi.","Al-tashlicheni mi-lefanecha; ve-ruach kodshecha al-tikkach mimeni.","Hashivah li sason yish'echa; ve-ruach nedivah tismecheni.","Alammdah fesha'im derachecha; ve-chatta'im elecha yashuvu.","Hatzileini mi-damim Elohim, Elohei teshhu'ati; teranen leshoni tzidkatecha.","Adonai sefatai tiftach; u-fi yaggid tehillatecha.","Ki lo tachpotz zevach ve-eteynah; olah lo tirtzeh.","Zivchei Elohim ruach nishbarah; lev nishbar ve-nidkeh, Elohim lo tivzeh.","Heitiv vir-tzoncha et-Tziyyon; tivneh chomot Yerushalayim.","Az tachpotz zivchei tzedek, olah ve-chalil; az ya'alu al-mizbachcha parim."],
+  56: ["La-menatzeach al yonat elem rechokim; le-David michtam, be-echod oto Pelishtim be-Gat.","Choneini Elohim ki she'afani enosh; kol-hayom lochem yilchatzeini.","She'afuni shorerai kol-hayom; ki rabbim lochamim li marom.","Yom ira, ani elecha evtach.","Be-Elohim ahallel devaro; be-Elohim batachti lo ira; mah ya'aseh basar li.","Kol-hayom devarai ye'atztzev; alai kol-machshevotam le-ra.","Yaguru yitzponu hemmah, akevai yishmore; ka'asher kivvu nafshi.","Al-aven paleit lahem; be-af ammim horid Elohim.","Nodi saparta attah; simah dim'ati ve-nodecha; halo be-sifratecha.","Az yashuvu oyevai achor be-yom ekra; zeh yada'ti ki-Elohim li.","Be-Elohim ahallel davar; ba-Adonai ahallel davar.","Be-Elohim batachti lo ira; mah ya'aseh adam li.","Alai Elohim nedarecha; ashalem todot lach.","Ki hitzalta nafshi mi-mavet; halo raglai mi-dechiy; le-hithalech lifnei Elohim be-or ha-chayyim."],
+  59: ["La-menatzeach al tashchet le-David michtam, be-shloach Sha'ul va-yishmeiru et ha-bayit la-hamito.","Hatzileini me-oyevai Elohai; mi-mekomemai tesagveni.","Hatzileini mi-po'alei aven; u-me-anshei damim hoshi'eni.","Ki hinneh arevu le-nafshi; yagiiru alai azzim; lo-fishi ve-lo chata'ti Adonai.","Bli-avon yeruzun ve-yichonanu; urah liker'ati u-re'eh.","Ve-attah Adonai Elohim tzeva'ot, Elohei Yisra'el; hakitza lifkod kol-ha-goyim, al-tachon kol-bogedei aven, selah.","Yashuvu la-erev, yehemu cha-chelev; u-ye-sovvu ir.","Hinneh yabiy'un be-fihem; charavot be-sifoteihem; ki mi shomea.","Ve-attah Adonai tischak lahem; til'ag le-chol-goyim.","Uzzo elecha eshmorah; ki-Elohim misgabi.","Elohei chasdi yekadmeni; Elohim yar'eni ve-shorerai.","Al-tahargeinu pen yishkechu ammi; niya'em be-cheylecha ve-horidemo mageineinu Adonai.","Chatat pihem devar sefateihem; ve-yilkadu ve-ga'onam; u-me'alah u-mi-kazav yesapperu.","Kaleh ve-chamat, kaleh ve-einam; ve-yede'u ki Elohim moshel be-Ya'akov le-afsei ha-aretz, selah.","Ve-yashuvu la-erev, yehemu cha-chelev; u-ye-sovvu ir.","Hemah yeniy'un le-echol; im lo yisbe'u va-yalinu.","Va'ani ashir uzecha; va'arannein la-boker chasdecha; ki hayita misgav li, u-manos be-yom tzar-li.","Uzzi elecha azammera; ki-Elohim misgabi, Elohei chasdi."],
+  70: ["La-menatzeach le-David le-hazkir.","Elohim le-hatzileini; Adonai le-ezrati chushshah.","Yevoshu ve-yachperu mevakshei nafshi; yissagu achor ve-yikkalmu chafetzei ra'ati.","Yashuvu al-ekev boshatam ha-omrim he'ach he'ach.","Yasishu ve-yismechu vecha kol-mevakshecha; ve-yomru tamid yigdal Elohim, ohavei yeshu'atecha.","Va'ani ani ve-evyon; Elohim chushshah-li; ezri u-mefalteti attah; Adonai al-te'achar."],
+  77: ["La-menatzeach al Yedutun le-Asaf mizmor.","Koli el-Elohim ve-etza'akah; koli el-Elohim ve-ha'azin elai.","Be-yom tzarati Adonai darashti; yadi lailah niggerah ve-lo tafug; me'anah hinachem nafshi.","Ezkerah Elohim ve-ehemayah; aschah ve-tit'ateif ruchi, selah.","Achazta shemuroth einai; nifamti ve-lo adabber.","Chishavti yamim mi-kedem; shenot olamim.","Ezkerah neginati ba-lailah; im-levavi asichah; va-yechapper ruchi.","Ha-le-olamim yiznach Adonai; ve-lo yosif lirtzot od.","He-afes la-netzach chasdo; gamar omer le-dor va-dor.","Ha-shachach chanot El; im-kafatz ve-af rachamav, selah.","Va-omar challoti hi; shhenot yamin Elyon.","Ezkor ma'alot Yah; ki ezkerah mi-kedem pil'echa.","Ve-hagiti ve-chol-po'alecha; u-va'alilotecha asichah.","Elohim ba-kodesh darkecha; mi-El gadol ke-Elohim.","Attah ha-El oseh fele; hodachta va-ammim uzzecha.","Ga'alta bi-zero'a ammecha; benei Ya'akov ve-Yosef, selah.","Ra'ucha mayim Elohim; ra'ucha mayim yachilu; af yirgazu tehomot.","Zorechu mayim avot; kol natenu shechhakim; af chatzatzecha yithallachu.","Kol ra'amcha ba-galgal; he'iru verekim tevel; ragezah va-tir'ash ha-aretz.","Ba-yam darkecha, u-shvilecha be-mayim rabbim; ve-ikevotecha lo noda'u.","Nachita ka-tzon ammecha; be-yad Moshe ve-Aharon."],
+  86: ["Tefillah le-David; hatteh Adonai oznecha aneini; ki-ani ve-evyon ani.","Shomrah nafshi ki-chasid ani; hoshi'a avdecha attah Elohai ha-boteach elecha.","Choneini Adonai, ki elecha ekra kol-hayom.","Sammeach nefesh avdecha; ki elecha Adonai nafshi essa.","Ki attah Adonai tov ve-sallach; ve-rav chesed le-chol kor'echa.","Ha'azinah Adonai tefillati; u-hakshivah be-kol tachanunnotai.","Be-yom tzarati ekra'acha; ki ta'aneini.","Ein kamocha va-elohim Adonai; ve-ein ke-ma'asecha.","Kol-goyim asher asita yavo'u ve-yishtachavu le-fanecha Adonai; vi-chavvdu li-shmecha.","Ki gadol attah ve-oseh fela'ot; attah Elohim levadecha.","Horeini Adonai darkecha, ahalech va-amitecha; yached levavi le-yira shmecha.","Odecha Adonai Elohai ve-chol-levavi; va-akabbedah shimcha le-olam.","Ki chasdecha gadol alai; ve-hitzalta nafshi mi-she'ol tachtiyyah.","Elohim zedim kamu alai; va-adat aritzim bikshu nafshi; ve-lo samu otcha le-negdam.","Ve-attah Adonai El rachum ve-channun, erech apayim ve-rav chesed ve-emet.","Peneh elai ve-choneini; tenah uzzecha le-avdecha ve-hoshi'ah le-ven amatecha.","Aseh immi ot le-tovah; ve-yir'u sone'ai ve-yevoshu; ki attah Adonai azartani ve-nichhamtani."],
+  88: ["Shir mizmor livnei Korach, la-menatzeach al machalat le-annot maskil le-Heman ha-Ezrachi.","Adonai Elohei yeshu'ati; yomam tza'akti va-lailah negdecha.","Tavo le-fanecha tefillati; hatteh oznecha le-rinnati.","Ki savea va-ra'ot nafshi; ve-chayyai li-she'ol higgiu.","Nechshavti im-yoredei vor; hayiti ke-gever ein ayyal.","Bammeitim chofshi; ka-chalalim shochevei kever, asher lo zekhartam od; ve-hemah mi-yadecha nigzaru.","Shattani be-vor tachtiyyot, be-machashakim be-metzolot.","Alai samcha chamotecha; ve-chol-mishbarecha inita, selah.","Hirchakta meyuda'ai mimeni; samtani to'evot lamo; kalu ve-lo etze.","Eini dashvah me-oni; kerati elecha Adonai ve-chol-hayom shitatiti elecha.","Ha-la-meitim ta'aseh fele; im-refa'im yakumu yoduchah, selah.","Ha-yesuppar ba-kever chasdecha; emunatecha ba'avaddon.","Ha-yivvada' va-choshech pil'echa; ve-tzidkatecha be-eretz neshiyyah.","Va'ani elecha Adonai shivvati; u-va-boker tefillati tekaddemecha.","Lamah Adonai tizanach nafshi; tastir panecha mimeni.","Ani ve-gove'a mi-ne'ur; nassati emecha efunah.","Alai averu charonecha; biy'utecha tzimmatuni.","Savuni ka-mayim kol-hayom; hikkifu alai yachad.","Hirchakta mimeni ohev va-rea; meyuda'ai machshach."],
+  90: ["Tefillah le-Mosheh ish ha-Elohim; Adonai, ma'on attah hayita lanu be-dor va-dor.","Be-terem harim yuladu; va-techollel eretz ve-tevel; u-me-olam ad-olam attah El.","Tashev enosh ad-dakka; va-tomer shuvu venei-adam.","Ki elef shanim be-einecha ke-yom etmol ki ya'avor; ve-ashmurah va-lailah.","Zeramtam, shena yihyu; ba-boker ka-chatzir yachalof.","Ba-boker yatzitz ve-chalaf; la-erev yemolel ve-yavesh.","Ki chalinu ve-apecha; u-va-chamatecha nivhalnu.","Shatta avonoteinu le-negdecha; alumeinu li-me'or panecha.","Ki chol-yameinu panu ve-evratecha; kilinu shaneinu ke-mo hegeh.","Yemei shenoteinu bahem shiv'im shanah; ve-im bi-gevurot shemonim shanah; ve-rahbam amal va-aven; ki-gaz chish va-na'ufah.","Mi yodea oz appecha; u-che-yir'atecha evratecha.","Limenot yameinu ken hoda; ve-navi levav chochmah.","Shuvah Adonai ad-matai; ve-hinnachem al-avadecha.","Sab'enu va-boker chasdecha; ve-nerannenah ve-nismechah be-chol-yameinu.","Samcheinu ki-mot innitanu; shenot ra'inu ra'ah.","Yera'eh el-avadecha fo'alecha; va-hadarecha al-beneihem.","Vihi no'am Adonai Eloheinu aleinu; u-ma'aseh yadeinu connenah aleinu, u-ma'aseh yadeinu connehu."],
+  102: ["Tefillah le-ani chi ya'atof ve-lifnei Adonai yishpoch sicho.","Adonai shim'ah tefillati; ve-shav'ati elecha tavo.","Al-tastir panecha mimeni be-yom tzar li; hatteh elai oznecha; be-yom ekra maher aneini.","Ki kalu ve-ashan yamai; ve-atzamai ke-mo-keid nicharu.","Hukah cha-esev va-yivash libbi; ki shachachti me-achol lachmi.","Mi-kol tzorrei gechachi; davak atzmi li-vsari.","Damiti li-ka'at midbar; hayiti ke-kos chorbot.","Shakadti va-ehyeh ke-tzipor boded al-gag.","Kol-hayom cherrefuni oyevai; meholelai bi nishbe'u.","Ki efer ka-lechem achalti; ve-shikuvi bi-vechi masachti.","Mi-penei za'amecha ve-kitspecha; ki nasa'tani va-tashliceni.","Yamai ke-tzel noteh; ve-ani ke-esev ibbash.","Ve-attah Adonai le-olam teshev; ve-zicrecha le-dor va-dor.","Attah takum terachem Tziyyon; ki et li-chanena ki va moed.","Ki ratzzu avadecha et-aveha; ve-et-afarah yechonennu.","Ve-yir'u goyim et-shem Adonai; ve-chol-malchei ha-aretz et-kevodecha.","Ki vanah Adonai Tziyyon; nira' bi-chevodo.","Panah el-tefillat ha-ar'ar; ve-lo-vaza et-tefillatum.","Tikatev zot le-dor acharon; ve-am nivra' yehallel Yah.","Ki hishkif mi-merom kodsho; Adonai mi-shamayim el-eretz hibbit.","Lishmo'a en'kat asir; le-fatteach benei temutah.","Le-sapper be-Tziyyon shem Adonai; u-tehillato bi-Yerushalayim.","Be-hikkavetz ammim yachdav; u-mamlachot la'avod et-Adonai.","Innah ba-derech kochi; kitzar yamai.","Amar: El-ti'aleni ba-chatzi yamai; be-dor dorim shenotecha.","Le-fanim ha-aretz yasadeta; u-ma'aseh yadecha shamayim.","Hemah yovadu, ve-attah ta'amod; ve-chullam ka-beged yivlu; ka-levush tachallifem va-yachalofu.","Ve-attah hu; u-shenotecha lo yittamu.","Benei avadecha yishkonu; ve-zar'am le-fanecha yikon."],
+  104: ["Barachi nafshi et-Adonai; Adonai Elohai gadalta me'od; hod ve-hadar lavashta.","Oteh or ka-salmah; noteh shamayim ka-yeriy'ah.","Ha-mekareh va-mayim aliyotav; ha-sam avim rechuvo; ha-mehalech al-kanfei ruach.","Oseh mal'achav ruchot; mesharetav esh lohevet.","Yasad eretz al-mekonehah; bal-timmot olam va-ed.","Tehom ka-levush kissito; al harim ya'amdu mayim.","Mi-ga'aratecha yanusu; mi-kol ra'amcha yechafeizun.","Ya'alu harim, yeredu bekkaot; el-makom zeh yasadeta lahem.","Gevul samta bal-ya'avoru; bal-yeshuvu le-chassot ha-aretz.","Ha-meshalleach ma'yenim ba-nechalim; bein harim yehallechun.","Yashku kol-chayyat sadai; yishberu pera'im tzma'am.","Aleihem of ha-shamayim yishkon; mi-bein ofahim yittenu kol.","Mashkeh harim me-aliyotav; mi-peri ma'asecha tisba ha-aretz.","Matzmiach chatzir la-behemah; ve-esev la'avodat ha-adam; le-hotzi lechem min ha-aretz.","Ve-yayin yesammach levav-enosh; le-hatzil panim mi-shamen; ve-lechem levav-enosh yis'ad.","Yisbe'u atzei Adonai; arzei Levanon asher nata.","Asher sham tzipporim yekannenu; chasidah beroshim beitah.","Harim ha-gevohim la-ye'elim; sela'im machseh la-shefannim.","Asah yareach le-mo'adim; shemesh yada mevo'o.","Tashet choshech vi-yehi lailah; bo tirmos kol-chayyato ya'ar.","Ha-kefir'im sho'agim la-taref; u-levakesh me-El ochlam.","Tizrach ha-shemesh ye'asefun; ve-el-me'onotam yirbatzun.","Yetzei adam le-fo'olo; ve-la'avodato adei-arev.","Mah-rabbu ma'asecha Adonai; kullam be-chochmah asita; male ha-aretz kinyanecha.","Zeh ha-yam, gadol u-rechav yadaim; sham remes ve-ein mispar; chayyot ketannot im-gedolot.","Sham oniyot yehallchun; Livyatan zeh yatzarta leshacek-bo.","Kullam eilecha yesabberu; latet ochlam be-ito.","Titen lahem yilkotun; tiftach yadcha yisbe'un tov.","Tastir panecha yibbahelu; tossef rucham yigva'un; ve-el-afaram yeshuvun.","Teshalach ruchacha yibbare'un; u-techadesh penei adamah.","Yehi chevod Adonai le-olam; yismach Adonai be-ma'asav.","Ha-mabit la-aretz va-tir'ad; yigga ba-harim ve-ye'eshanu.","Ashirah la-Adonai be-chayyai; azammerah le-Elohai be-odi.","Ye'erav alav sichi; anochi eshmach ba-Adonai.","Yittamu chatta'im min ha-aretz, u-resha'im od einam; barachi nafshi et-Adonai, halleluyah."],
+  105: ["Hodu la-Adonai kir'u vishmo; hodi'u va-ammim alilotav.","Shiru lo zameru lo; sichu be-chol-nifle'otav.","Hit-hallelu be-shem kodsho; yismach lev mevakshei Adonai.","Dirshu Adonai ve-uzzo; bakshu fanav tamid.","Zichru nifle'otav asher asah; moftav u-mishpetei fihu.","Zera Avraham avdo; benei Ya'akov bechirav.","Hu Adonai Eloheinu; be-chol-ha-aretz mishpatav.","Zachar le-olam berito; davar tzivvah le-elef dor.","Asher karat et-Avraham; u-shevuato le-Yitzchak.","Va-ya'amideha le-Ya'akov le-chok; le-Yisra'el berit olam.","Lemor: Lecha ettten et-eretz Kena'an; chevel nachalatechem.","Bi-heyotam metei mispar; kim'at ve-garim bah.","Va-yithalleku mi-goy el-goy; mi-mamlachah el-am acher.","Lo hinach adam le-oshkam; va-yochach aleihem melachim.","Al-tig'u vi-meshichai; u-vi-nevi'ai al-tare'u.","Va-yikra ra'av al-ha-aretz; kol-matteh lechem shavar.","Shalach le-faneihem ish; le-eved nimkar Yosef.","Innu va-kevel raglo; barzel ba'ah nafsho.","Ad-et bo devaro; imrat Adonai tzarafathu.","Shalach melech va-yatirehhu; moshel ammim va-yefattechehu.","Samo adon le-veito; u-moshel be-chol-kinyanno.","Le-esor sarav be-nafsho; u-zekeinav yechakkem.","Va-yavo Yisra'el Mitzrayim; ve-Ya'akov gar be-eretz Cham.","Va-yefer et-ammo me'od; va-ya'atzimuhu mi-tzorerav.","Hafach libbam lisno ammo; le-hitnakel ba-avadav.","Shalach Mosheh avdo; Aharon asher bachar bo.","Samu vam divrei otav; u-moftim be-eretz Cham.","Shalach choshech va-yachshich; ve-lo maru et-devaro.","Hafach et-meimihem le-dam; va-yamet et-deghatam.","Sharatz artzam tzefarde'im; be-chadarei malcheihem.","Amar va-yavo arov; kinnim be-chol-gevulam.","Natan geshmeihem barad; esh lahavot be-artzam.","Va-yach gafnam u-te'enatam; va-yeshaber etz gevulam.","Amar va-yavo arbeh; ve-yeleq ve-ein mispar.","Va-yochal kol-esev be-artzam; va-yochal peri adamatam.","Va-yach kol-bechor be-artzam; reshit le-chol-onam.","Va-yotzieim be-kessef ve-zahav; ve-ein be-shvatav koshel.","Samach Mitzrayim be-tzeitam; ki nafal pachdam aleihem.","Paras anan le-masach; ve-esh le-ha'ir lailah.","Sha'al va-yaveh selav; u-lechem shamayim yasbi'em.","Patach tzur va-yazuvu mayim; halchu ba-tziyot nahar.","Ki zachar et-devar kodsho; et-Avraham avdo.","Va-yotzei ammo ve-sason; be-rinah et-bechirav.","Va-yiten lahem artzot goyim; va-amal leummim yirashu.","Ba'avur yishmeru chukkav; ve-torotav yintzoru, halleluyah."],
+  121: ["Shir la-ma'alot; essa einai el-he-harim, me'ayin yavo ezri.","Ezri me-im Adonai; oseh shamayim va-aretz.","Al-yiten la-mot raglecha; al-yanum shomrecha.","Hineh lo-yanum ve-lo yishan; shomer Yisra'el.","Adonai shomrecha; Adonai tzilecha al-yad yeminecha.","Yomam ha-shemesh lo-yakkecha; ve-yareach ba-lailah.","Adonai yishmor'echa mi-kol-ra; yishmor et-nafshecha.","Adonai yishmor-tzet'cha u-vo'echa; me-attah ve-ad olam."],
+  128: ["Shir ha-ma'alot; ashrei kol-yere Adonai; ha-holech bi-derachav.","Yegiya kapecha ki tochel; ashrecha ve-tov lach.","Esh'techa ke-gefen poriyyah, be-yarkitei veitecha; banecha ki-shtilei zeitim, saviv le-shulchanecha.","Hineh ki-chen yevorach gever; yere Adonai.","Yevarechecha Adonai mi-Tziyyon; u-re'eh be-tuv Yerushalayim, kol-yemei chayyecha.","U-re'eh vanim le-vanecha; shalom al-Yisra'el."],
+  137: ["Al naharot Bavel, sham yashavnu gam-bachinu; be-zochreinu et-Tziyyon.","Al-aravim be-tocha; talinu kinnorotenu.","Ki sham she'elunu shoveinu divrei shir; ve-tolaleinu simchah: shiru lanu mi-shir Tziyyon.","Ech nashir et-shir Adonai al admat nechar.","Im-eshkachech Yerushalayim; tishkach yemini.","Tidbak leshoni le-chikki im-lo ezkerech; im-lo a'aleh et-Yerushalayim al rosh simchati.","Zechor Adonai livnei Edom et yom Yerushalayim; ha-omrim aru aru, ad ha-yesod bah.","Bat Bavel ha-shedudah; ashrei she-yeshalleim lach et-gemulech she-gamallt lanu.","Ashrei she-yocheiz ve-nippetz et-olalayich el-ha-sela."],
+  142: ["Maskil le-David; be-heyoto ba-me'arah, tefillah.","Koli el-Adonai ezak; koli el-Adonai etchannan.","Eshpoch le-fanav sichi; tzarati le-fanav aggid.","Be-hit'atef alai ruchi; ve-attah yadatah netivati; be-orach zu ahalech, tamenu pach li.","Habbit yamin u-re'eh, ve-ein li makir; avad manos mimeni; ein dorash le-nafshi.","Za'akti elecha Adonai amarti: attah machsi; chelki be-eretz ha-chayyim.","Hakshivah el-rinnati, ki dalloti me'od; hatzileini mi-rodeifai, ki amtzu mimeni.","Hotzi'ah mi-masger nafshi; le-hodot et-shmecha; bi yachteiru tzaddikim, ki tigmol alai."],
+  143: ["Mizmor le-David; Adonai shema tefillati, ha'azinah el-tachanunai; be-emunatecha aneini, be-tzidkatecha.","Ve-al-tavo ve-mishpat et-avdecha; ki lo-yitzdak le-fanecha chol-chai.","Ki radaf oyev nafshi; dika la-aretz chayyati; hishivani be-machashakim ke-meitei olam.","Va-titateif alai ruchi; be-tochi yishtomem libbi.","Zacharti yamim mi-kedem; hagiti ve-chol-po'alecha; be-ma'aseh yadecha asochech.","Perastu yadai elecha; nafshi ke-eretz ayefah lecha, selah.","Maher aneini Adonai; kaltah ruchi; al-tastir panecha mimeni, ve-nimshalti im-yordei vor.","Hashmi'eni va-boker chasdecha; ki-vecha vatachti; hodi'eni derech-zu elech; ki elecha nasati nafshi.","Hatzileini me-oyevai Adonai; eilecha kissiti.","Lammedeini la'asot retzonecha ki-attah Elohai; ruchacha tovah tancheini be-eretz mishor.","Le-ma'an shimcha Adonai techayeni; be-tzidkatecha totzi mi-tzarah nafshi.","U-ve-chasdecha tatzmit oyevai; ve-ha'avadeta kol-tzorarei nafshi; ki ani avdecha."],
+  145: ["Tehillah le-David; aromimcha Elohai ha-melech; va'avarachah shimcha le-olam va'ed.","Be-chol-yom avaracheka; va'ahalelah shimcha le-olam va'ed.","Gadol Adonai u-mehullal me'od; ve-ligdulato ein chequer.","Dor le-dor yeshabbach ma'asecha; u-gevurotecha yaggidu.","Hadar kevod hodecha; ve-divrei nifle'otecha asichah.","Ve-ezuz nore'otecha yomeru; u-gedullotecha asapperenah.","Zeker rav tuvecha yabbiy'u; ve-tzidkatecha yerannenu.","Channun ve-rachum Adonai; erech apayim u-gedal-chesed.","Tov-Adonai la-kol; ve-rachamav al-kol-ma'asav.","Yoducha Adonai kol-ma'asecha; va-chasidecha yevarechucha.","Kevod malchutecha yomeru; u-gevuratecha yedabberu.","Le-hodiya livnei ha-adam gevurotav; u-chevod hadar malchuto.","Malchutecha malchut kol-olamim; u-memshaltecha be-chol-dor va-dor.","Somech Adonai le-chol-ha-nofelim; ve-zokeif le-chol-ha-kefufim.","Einei-chol eilecha yesabberu; ve-attah noten-lahem et-ochlam be-ito.","Potei'ach et-yadecha; u-masbi'a le-chol-chai ratzon.","Tzaddik Adonai be-chol-derachav; ve-chasid be-chol-ma'asav.","Karov Adonai le-chol-kor'av; le-chol asher yikra'uhu ve-emet.","Retzon-yere'av ya'aseh; ve-et-shav'atam yishma ve-yoshiem.","Shomer Adonai et-kol-ohavav; ve-et kol-ha-resha'im yashmid.","Tehillat Adonai yedabber pi; vi-vareich kol-basar shem kodsho le-olam va'ed."],
+  150: ["Halleluyah; hallelhu El be-kodsho; halleluhu bi-rakia uzzo.","Halleluhu bi-gevurotav; halleluhu ke-rov gudlo.","Halleluhu be-teka shofar; halleluhu be-nevel ve-chinor.","Halleluhu be-tof u-machol; halleluhu be-minim ve-ugav.","Halleluhu be-tziltzilei shama; halleluhu be-tziltzilei teruah.","Kol ha-neshamah tehallel Yah; halleluyah."]
+};
+
+async function fetchPsalm(num, version) {
+  const ref = `Psalms.${num}`;
+  const url = `https://www.sefaria.org/api/texts/${ref}?context=0&commentary=0&version=en|${encodeURIComponent(version)}`;
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const d = await r.json();
+  // Try requested version first, then fall back to any english
+  let en = d.text || d.he;
+  // Sefaria returns arrays of verse strings
+  if (!Array.isArray(en) || en.length === 0) throw new Error('No text');
+  return { hebrew: d.he || [], english: en };
+}
+
+function stripTags(s) {
+  return s ? s.replace(/<[^>]+>/g, '').trim() : '';
+}
+
+function buildPsalmBlock(num, data) {
+  const meta = PSALM_META[num];
+  const translit = TRANSLIT[num] || [];
+  const maxV = Math.max((data.hebrew||[]).length, (data.english||[]).length);
+  let rows = '';
+  for (let i = 0; i < maxV; i++) {
+    const heb = stripTags((data.hebrew||[])[i] || '');
+    const eng = stripTags((data.english||[])[i] || '');
+    const tr = translit[i] || '';
+    rows += `<tr>
+      <td class="v-num">${i+1}</td>
+      <td class="v-heb">${heb}</td>
+      <td class="v-translit">${tr}</td>
+      <td class="v-english">${eng}</td>
+    </tr>`;
+  }
+  return `<div class="psalm-block" id="ps${num}">
+    <div class="psalm-header">
+      <h2>Psalm ${num} — ${meta.heb}</h2>
+      <span class="heb-title">${meta.title}</span>
+    </div>
+    <div class="psalm-super">${meta.theme}</div>
+    <table class="verse-table">
+      <tr class="col-headers"><td></td><td>Hebrew</td><td>Transliteration</td><td>English (Sefaria)</td></tr>
+      ${rows}
+    </table>
+  </div>`;
+}
+
+async function loadAll() {
+  const btn = document.getElementById('loadBtn');
+  const progress = document.getElementById('progress');
+  const container = document.getElementById('psalmsContainer');
+  const version = document.getElementById('versionSelect').value;
+  btn.disabled = true;
+  container.innerHTML = '';
+  let loaded = 0;
+  progress.textContent = `Loading 0 / ${PSALMS.length}...`;
+
+  for (const num of PSALMS) {
+    progress.textContent = `Loading Psalm ${num}… (${loaded}/${PSALMS.length})`;
+    try {
+      const data = await fetchPsalm(num, version);
+      container.innerHTML += buildPsalmBlock(num, data);
+      loaded++;
+      progress.textContent = `Loaded ${loaded} / ${PSALMS.length}`;
+    } catch(e) {
+      container.innerHTML += `<div class="psalm-block" id="ps${num}">
+        <div class="psalm-header"><h2>Psalm ${num}</h2></div>
+        <table class="verse-table"><tr class="error-row"><td colspan="4">Failed to load from Sefaria: ${e.message}. Try a different translation.</td></tr></table>
+      </div>`;
+      loaded++;
+    }
+    // small delay to be kind to the API
+    await new Promise(r => setTimeout(r, 150));
+  }
+  progress.textContent = `✅ All ${PSALMS.length} psalms loaded.`;
+  document.getElementById('footer').style.display = '';
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
